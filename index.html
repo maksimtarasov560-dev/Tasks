@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Конструктор учебных ситуационных задач по биологии</title>
+  <style>
+    :root {
+      --col-oz:   #1976d2;
+      --col-pon:  #388e3c;
+      --col-prim: #f57c00;
+      --col-anal: #7b1fa2;
+      --col-sint: #00838f;
+      --col-ocen: #c62828;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f3f5fa;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      padding: 20px 22px 22px;
+    }
+
+    .section-title {
+      font-weight: 600;
+      margin: 12px 0 6px;
+      font-size: 15px;
+    }
+
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #e3e7f3;
+      color: #222;
+      transition: background 0.15s, color 0.15s, transform 0.1s, box-shadow 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #d6dbef;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .btn.active {
+      color: #fff;
+    }
+
+    .level-oz.active   { background: var(--col-oz); }
+    .level-pon.active  { background: var(--col-pon); }
+    .level-prim.active { background: var(--col-prim); }
+    .level-anal.active { background: var(--col-anal); }
+    .level-sint.active { background: var(--col-sint); }
+    .level-ocen.active { background: var(--col-ocen); }
+
+    .numbers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+
+    .btn-number {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 13px;
+      background:#eceff4;
+      color:#222;
+    }
+
+    .btn-number.completed {
+      background: #4caf50;
+      color: #fff;
+    }
+
+    .btn-number.active {
+      outline: 2px solid #3949ab;
+      outline-offset: 1px;
+    }
+
+    .panel {
+      background: #f7f8ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid #dde1ff;
+    }
+
+    .stem-text {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .endings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .ending-chip {
+      border-radius: 14px;
+      padding: 5px 10px;
+      font-size: 12px;
+      border: 1px solid #c7cdf8;
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .ending-chip:hover {
+      background: #eef0ff;
+      border-color: #5c6bc0;
+    }
+
+    .ending-chip.active {
+      background: #5c6bc0;
+      border-color: #5c6bc0;
+      color: #fff;
+    }
+
+    .final-task {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #cfd4ff;
+      font-size: 14px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      margin-top: 6px;
+      resize: vertical;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #c7ccff;
+      font-family: inherit;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+
+    .answer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-danger {
+      background: #ffe3e3;
+      color: #802020;
+    }
+
+    .btn-danger:hover {
+      background: #ffd0d0;
+    }
+
+    .progress-wrapper {
+      margin: 6px 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .progress-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-label {
+      width: 120px;
+      font-weight: 500;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: #eceff4;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.2s;
+    }
+
+    .progress-percent {
+      width: 60px;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .progress-label {
+        width: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Конструктор учебных ситуационных задач по биологии (7–11 классы)</h1>
+
+  <div class="container">
+    <div class="section-title">1. Выберите уровень:</div>
+    <div class="category-bar" id="categoryBar">
+      <button class="btn level-oz"   data-category="oz">Ознакомление</button>
+      <button class="btn level-pon"  data-category="pon">Понимание</button>
+      <button class="btn level-prim" data-category="prim">Применение</button>
+      <button class="btn level-anal" data-category="anal">Анализ</button>
+      <button class="btn level-sint" data-category="sint">Синтез</button>
+      <button class="btn level-ocen" data-category="ocen">Оценка</button>
+    </div>
+
+    <div class="section-title">Прогресс по уровням:</div>
+    <div id="progressBars" class="progress-wrapper"></div>
+
+    <div class="section-title">2. Выберите номер задания:</div>
+    <div class="numbers-grid" id="numbersGrid"></div>
+
+    <div id="stemPanel" class="panel" style="display:none;">
+      <div class="stem-text" id="stemText"></div>
+      <div class="hint">3. Выберите один из вариантов продолжения:</div>
+      <div class="endings" id="endingsContainer"></div>
+      <div class="final-task" id="finalTask"></div>
+
+      <div class="section-title" style="margin-top:10px;font-size:14px;">
+        4. Запишите своё решение / ответ:
+      </div>
+      <textarea id="answerInput" placeholder="Напишите сюда свой ответ, рассуждение или пример решения задачи..."></textarea>
+      <div class="answer-actions">
+        <button id="completeBtn" class="btn">
+          💾 Сохранить и отметить выполненным
+        </button>
+        <button id="resetBtn" class="btn btn-danger">
+          ⟳ Сбросить отметку
+        </button>
+      </div>
+      <div class="hint" id="taskStatus"></div>
+      <div class="hint">Прогресс и ответы сохраняются в этом браузере (localStorage).</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== БАЗА ЗАДАНИЙ: биология + генетика + учёные =====
+    const tasks = {
+      // 1–7 Ознакомление
+      1:  { stem: "Назовите основные части", endings: [
+        "растительной клетки.",
+        "животной клетки.",
+        "нервной системы человека.",
+        "цветка покрытосеменного растения."
+      ]},
+      2:  { stem: "Сгруппируйте вместе все организмы, которые", endings: [
+        "относятся к одному царству живой природы.",
+        "являются хищниками в данной цепи питания.",
+        "приведены в учебнике как примеры млекопитающих.",
+        "выполняют сходную экологическую роль в экосистеме."
+      ]},
+      3:  { stem: "Составьте список биологических понятий, касающихся", endings: [
+        "строения клетки.",
+        "генетики и наследственности.",
+        "экосистем степной зоны Казахстана.",
+        "эволюции живых организмов."
+      ]},
+      4:  { stem: "Расположите в определённом порядке этапы", endings: [
+        "митоза.",
+        "мейоза (I и II деление).",
+        "пищеварения у человека.",
+        "развития растения от семени до взрослого организма."
+      ]},
+      5:  { stem: "Изложите в форме текста информацию о", endings: [
+        "жизненном цикле паразитического организма.",
+        "кругообороте воды в природе.",
+        "основных этапах экспериментов Г. Менделя с горохом.",
+        "роли микроорганизмов в природе и жизни человека."
+      ]},
+      6:  { stem: "Вспомните и напишите основные определения по темам", endings: [
+        "«клетка» и «ткань».",
+        "«ген», «аллель», «генотип», «фенотип».",
+        "«экосистема», «биоценоз», «биогеоценоз».",
+        "«естественный отбор» и «вид»."
+      ]},
+      7:  { stem: "Прочитайте самостоятельно параграф и", endings: [
+        "подчеркните термины, связанные с анатомией человека.",
+        "выделите примеры приспособленности организмов к среде.",
+        "составьте краткий план по теме «Нервная система».",
+        "найдите упоминания о работах Ч. Дарвина и кратко их выпишите."
+      ]},
+
+      // 8–14 Понимание
+      8:  { stem: "Объясните причины того, что", endings: [
+        "растения в тени растут медленнее, чем на свету.",
+        "у высокогорных животных особое строение дыхательной системы.",
+        "у человека повышается частота сердечных сокращений при нагрузке.",
+        "зимой многие животные впадают в спячку."
+      ]},
+      9:  { stem: "Обрисуйте в общих чертах шаги, необходимые для того, чтобы", endings: [
+        "подготовить микропрепарат кожи лука.",
+        "провести опыт по проращиванию семян.",
+        "составить схему скрещивания по методу Г. Менделя.",
+        "наблюдать поведение планарий в разных условиях."
+      ]},
+      10: { stem: "Покажите связи, которые, на ваш взгляд, существуют между", endings: [
+        "строением альвеол и эффективностью газообмена.",
+        "количеством хлоропластов и интенсивностью фотосинтеза.",
+        "генотипом и фенотипом организма.",
+        "видовым разнообразием и устойчивостью экосистемы."
+      ]},
+      11: { stem: "Постройте прогноз развития популяции, если", endings: [
+        "резко уменьшится количество пищи.",
+        "возрастёт число хищников.",
+        "будут введены охранные меры.",
+        "изменятся климатические условия региона."
+      ]},
+      12: { stem: "Прокомментируйте положение о том, что", endings: [
+        "биологическое разнообразие является основой устойчивости биосферы.",
+        "здоровый образ жизни влияет на работу сердечно-сосудистой системы.",
+        "экологические факторы определяют распространение видов.",
+        "мутации и рекомбинации создают наследственную изменчивость."
+      ]},
+      13: { stem: "Изложите иначе (переформулируйте) утверждение о том, что", endings: [
+        "клетка является структурной и функциональной единицей живого.",
+        "наследственная информация хранится в молекуле ДНК.",
+        "экосистема — это система взаимодействия организмов и среды.",
+        "естественный отбор лежит в основе эволюции видов."
+      ]},
+      14: { stem: "Приведите пример из курса биологии, показывающий, как", endings: [
+        "приспособленность организма помогает ему выживать.",
+        "мутации могут быть полезными и вредными.",
+        "человек влияет на экосистемы.",
+        "законы Менделя проявляются у растений или животных."
+      ]},
+
+      // 15–21 Применение
+      15: { stem: "Изобразите информацию графически, показав", endings: [
+        "цепь питания степной экосистемы.",
+        "круговорот азота в природе.",
+        "строение типичной животной клетки.",
+        "родословную человека с наследованием одного признака."
+      ]},
+      16: { stem: "Предложите способ, позволяющий", endings: [
+        "уменьшить негативное влияние человека на экосистему города.",
+        "улучшить условия выращивания комнатных растений.",
+        "поддерживать здоровье опорно-двигательной системы школьников.",
+        "использовать знания по генетике в школьной селекционной мини-работе."
+      ]},
+      17: { stem: "Сделайте эскиз рисунка (схемы), который показывает", endings: [
+        "строение почки и её нефрона.",
+        "пути движения крови по кругам кровообращения.",
+        "этапы развития насекомого с полным превращением.",
+        "структуру молекулы ДНК по данным Уотсона и Крика."
+      ]},
+      18: { stem: "Сравните … и …, а затем обсудите", endings: [
+        "строение артерий и вен.",
+        "особенности дыхательной системы рыб и млекопитающих.",
+        "жизненные циклы мха и папоротника.",
+        "моногибридное и дигибридное скрещивание."
+      ]},
+      19: { stem: "Проведите опыт или наблюдение, подтверждающее, что", endings: [
+        "семена для прорастания нуждаются во влаге.",
+        "интенсивность дыхания возрастает при физической нагрузке.",
+        "свет необходим для фотосинтеза.",
+        "дрожжи — живые организмы."
+      ]},
+      20: { stem: "Проведите мини-презентацию, в которой вы покажете", endings: [
+        "роль микроорганизмов в пищевой промышленности.",
+        "значение биотехнологий в медицине.",
+        "особенности экосистемы вашего населённого пункта.",
+        "вклад И.И. Мечникова в развитие иммунологии."
+      ]},
+      21: { stem: "Рассчитайте на основании данных задачи", endings: [
+        "частоту встречаемости доминантного признака в популяции.",
+        "вероятность рождения ребёнка с определённой группой крови.",
+        "долю гетерозиготных особей при заданной частоте аллелей.",
+        "процент потомков с рецессивным признаком при скрещивании."
+      ]},
+
+      // 22–28 Анализ
+      22: { stem: "Раскройте особенности строения и функций", endings: [
+        "эпителиальной ткани.",
+        "сердца человека.",
+        "микроскопического строения листа.",
+        "нейрона и синапса."
+      ]},
+      23: { stem: "Проанализируйте структуру экосистемы, показанной на рисунке, с точки зрения", endings: [
+        "соотношения производителей, потребителей и редуцентов.",
+        "устойчивости к внешним воздействиям.",
+        "видового разнообразия.",
+        "роли человека в этой системе."
+      ]},
+      24: { stem: "Составьте перечень основных свойств, характеризующих", endings: [
+        "живой организм.",
+        "биологический вид.",
+        "соматическую клетку.",
+        "наследственный признак."
+      ]},
+      25: { stem: "Постройте классификацию", endings: [
+        "организмов по типу питания.",
+        "биотических и абиотических факторов среды.",
+        "форм поведения животных.",
+        "наследственных заболеваний человека по типу наследования."
+      ]},
+      26: { stem: "Найдите в тексте, таблице или рисунке сведения о том, что", endings: [
+        "подтверждает теорию клеточного строения.",
+        "указывает на общность происхождения организмов.",
+        "характеризует приспособленность к водной среде.",
+        "демонстрирует применение законов Менделя в медицине или селекции."
+      ]},
+      27: { stem: "Сравните точки зрения разных учёных на то, как", endings: [
+        "возникла жизнь на Земле (Ч. Дарвин и А.И. Опарин).",
+        "следует относиться к использованию ГМО.",
+        "объясняются механизмы наследственности (Г. Мендель и современные генетики).",
+        "биотехнологии могут помочь человечеству."
+      ]},
+      28: { stem: "Выявите причины и возможные последствия", endings: [
+        "исчезновения вида из экосистемы.",
+        "роста численности хищников.",
+        "загрязнения водоёмов.",
+        "снижения генетического разнообразия популяции."
+      ]},
+
+      // 29–35 Синтез
+      29: { stem: "Предложите новый (иной) вариант", endings: [
+        "школьного проекта по охране природы.",
+        "учебного опыта по теме «Дыхание организмов».",
+        "объяснения наблюдаемого биологического явления.",
+        "работы кружка по генетике и селекции школьных растений."
+      ]},
+      30: { stem: "Разработайте план исследовательской работы, позволяющий", endings: [
+        "изучить влияние света на рост растений.",
+        "оценить загрязнение воздуха вблизи школы.",
+        "выявить режим дня и его связь с самочувствием одноклассников.",
+        "смоделировать действие одного из законов Менделя."
+      ]},
+      31: { stem: "Найдите необычный способ, позволяющий", endings: [
+        "показать строение клетки без микроскопа.",
+        "объяснить детям младших классов работу сердца.",
+        "наглядно продемонстрировать круговорот веществ в природе.",
+        "объяснить принцип построения решётки Пеннета."
+      ]},
+      32: { stem: "Придумайте игру, которая", endings: [
+        "помогает запомнить органы и системы человека.",
+        "моделирует пищевые цепи в экосистеме.",
+        "тренирует распознавание биологических терминов.",
+        "позволяет разыгрывать генетические задачи (аллели на карточках)."
+      ]},
+      33: { stem: "Предложите свою классификацию", endings: [
+        "адаптаций организмов к различным средам обитания.",
+        "типов взаимоотношений организмов в экосистеме.",
+        "видов мутаций на примере задач по генетике.",
+        "биологических наук по объекту и методу исследования."
+      ]},
+      34: { stem: "Напишите возможный (наиболее вероятный) сценарий развития", endings: [
+        "экосистемы, если в неё будет введён новый вид.",
+        "популяции, если исчезнет её основной кормовой объект.",
+        "здоровья человека при постоянном нарушении режима питания.",
+        "популяции при длительном действии искусственного отбора (по Н.И. Вавилову)."
+      ]},
+      35: { stem: "Изложите в форме мини-эссе своё мнение о том, что", endings: [
+        "ответственное отношение к природе — обязанность каждого.",
+        "экологические проблемы связаны с образом жизни людей.",
+        "научные открытия в биологии (Мендель, Дарвин, Вавилов) меняют нашу жизнь.",
+        "генетические технологии требуют особого контроля."
+      ]},
+
+      // 36–42 Оценка
+      36: { stem: "Ранжируйте перечисленные факторы и обоснуйте, почему", endings: [
+        "одни из них сильнее влияют на здоровье человека.",
+        "некоторые факторы среды особенно опасны для экосистемы.",
+        "вы поместили на первое место именно этот фактор.",
+        "слабые факторы всё равно нельзя игнорировать."
+      ]},
+      37: { stem: "Определите, какое из предложенных решений является оптимальным для", endings: [
+        "снижения загрязнения воздуха.",
+        "сохранения редкого вида животных.",
+        "организации вакцинации населения (вспомните работы Л. Пастера).",
+        "предотвращения эпидемии инфекционного заболевания."
+      ]},
+      38: { stem: "Оцените значимость различных органов и систем для", endings: [
+        "поддержания гомеостаза организма.",
+        "выполнения физической нагрузки.",
+        "адаптации к неблагоприятным условиям.",
+        "нормального роста и развития подростка."
+      ]},
+      39: { stem: "Определите возможные критерии оценки", endings: [
+        "состояния окружающей среды в вашем городе.",
+        "уровня физического развития школьников.",
+        "успешности реализации природоохранного проекта.",
+        "качества генетической консультации для семьи."
+      ]},
+      40: { stem: "Выскажите критические суждения о том, как", endings: [
+        "массовое использование пластика влияет на живые организмы.",
+        "вырубка лесов отражается на климате.",
+        "урбанизация меняет видовой состав экосистем.",
+        "человек использует достижения генной инженерии."
+      ]},
+      41: { stem: "Оцените последствия", endings: [
+        "глобального потепления для различных экосистем.",
+        "снижения биологического и генетического разнообразия.",
+        "нарушения режима труда и отдыха для здоровья человека.",
+        "бесконтрольного применения антибиотиков."
+      ]},
+      42: { stem: "Проведите экспертную оценку состояния", endings: [
+        "местной экосистемы (парка, двора, поля).",
+        "здоровья подростка по описанному режиму дня.",
+        "школьной столовой с точки зрения принципов здорового питания.",
+        "генетического риска наследственного заболевания в условной семье."
+      ]}
+    };
+
+    const categoryMap = {
+      oz:   { label: "Ознакомление", range: [1, 7],  color: getComputedStyle(document.documentElement).getPropertyValue('--col-oz') },
+      pon:  { label: "Понимание",    range: [8, 14], color: getComputedStyle(document.documentElement).getPropertyValue('--col-pon') },
+      prim: { label: "Применение",   range: [15,21], color: getComputedStyle(document.documentElement).getPropertyValue('--col-prim') },
+      anal: { label: "Анализ",       range: [22,28], color: getComputedStyle(document.documentElement).getPropertyValue('--col-anal') },
+      sint: { label: "Синтез",       range: [29,35], color: getComputedStyle(document.documentElement).getPropertyValue('--col-sint') },
+      ocen: { label: "Оценка",       range: [36,42], color: getComputedStyle(document.documentElement).getPropertyValue('--col-ocen') }
+    };
+
+    const categoryBar   = document.getElementById("categoryBar");
+    const numbersGrid   = document.getElementById("numbersGrid");
+    const stemPanel     = document.getElementById("stemPanel");
+    const stemText      = document.getElementById("stemText");
+    const endingsContainer = document.getElementById("endingsContainer");
+    const finalTask     = document.getElementById("finalTask");
+    const progressBars  = document.getElementById("progressBars");
+    const answerInput   = document.getElementById("answerInput");
+    const completeBtn   = document.getElementById("completeBtn");
+    const resetBtn      = document.getElementById("resetBtn");
+    const taskStatus    = document.getElementById("taskStatus");
+
+    let currentNumber = null;
+
+    // ===== ПРОГРЕСС В localStorage =====
+    let progressData = { answers: {}, completed: {} };
+
+    (function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("bioTaskProgress"));
+        if (saved) {
+          progressData.answers   = saved.answers   || {};
+          progressData.completed = saved.completed || {};
+        }
+      } catch (e) {
+        progressData = { answers: {}, completed: {} };
+      }
+    })();
+
+    function saveProgress() {
+      localStorage.setItem("bioTaskProgress", JSON.stringify(progressData));
+    }
+
+    // ===== ПРОГРЕСС-БАРЫ =====
+    function renderProgressBars() {
+      progressBars.innerHTML = "";
+      for (const key in categoryMap) {
+        const item = document.createElement("div");
+        item.className = "progress-item";
+
+        const label = document.createElement("div");
+        label.className = "progress-label";
+        label.textContent = categoryMap[key].label;
+
+        const bar = document.createElement("div");
+        bar.className = "progress-bar";
+
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.id = "progress-fill-" + key;
+        fill.style.backgroundColor = categoryMap[key].color;
+        bar.appendChild(fill);
+
+        const percent = document.createElement("div");
+        percent.className = "progress-percent";
+        percent.id = "progress-percent-" + key;
+
+        item.appendChild(label);
+        item.appendChild(bar);
+        item.appendChild(percent);
+        progressBars.appendChild(item);
+      }
+      updateProgressBars();
+    }
+
+    function updateProgressBars() {
+      for (const key in categoryMap) {
+        const { range } = categoryMap[key];
+        let done = 0;
+        const total = range[1] - range[0] + 1;
+        for (let n = range[0]; n <= range[1]; n++) {
+          if (progressData.completed[String(n)]) done++;
+        }
+        const percent = total ? Math.round((done / total) * 100) : 0;
+        const fillEl = document.getElementById("progress-fill-" + key);
+        const percEl = document.getElementById("progress-percent-" + key);
+        if (fillEl) fillEl.style.width = percent + "%";
+        if (percEl) percEl.textContent = `${done}/${total} (${percent}%)`;
+      }
+      updateNumbersAppearance();
+    }
+
+    // ===== НОМЕРА ЗАДАНИЙ =====
+    function renderNumbers(range) {
+      numbersGrid.innerHTML = "";
+      const [start, end] = range;
+      for (let i = start; i <= end; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        btn.className = "btn btn-number";
+        btn.dataset.number = i;
+        if (progressData.completed[String(i)]) {
+          btn.classList.add("completed");
+        }
+        btn.addEventListener("click", () => selectNumber(i, btn));
+        numbersGrid.appendChild(btn);
+      }
+    }
+
+    function updateNumbersAppearance() {
+      [...numbersGrid.querySelectorAll(".btn-number")].forEach(b => {
+        const num = b.dataset.number;
+        b.classList.toggle("completed", !!progressData.completed[num]);
+      });
+    }
+
+    // ===== ВЫБОР ЗАДАНИЯ =====
+    function selectNumber(num, btnElement) {
+      currentNumber = num;
+
+      [...numbersGrid.querySelectorAll(".btn-number")].forEach(b => b.classList.remove("active"));
+      btnElement.classList.add("active");
+
+      const task = tasks[num];
+      stemPanel.style.display = "block";
+      stemText.textContent = `→ ${task.stem} …`;
+      endingsContainer.innerHTML = "";
+      finalTask.textContent = "Выберите продолжение, чтобы увидеть полную формулировку задания.";
+
+      task.endings.forEach((ending) => {
+        const chip = document.createElement("div");
+        chip.className = "ending-chip";
+        chip.textContent = ending;
+        chip.addEventListener("click", () => {
+          [...endingsContainer.querySelectorAll(".ending-chip")].forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          finalTask.textContent = `${task.stem} ${ending}`;
+        });
+        endingsContainer.appendChild(chip);
+      });
+
+      const key = String(num);
+      answerInput.value = progressData.answers[key] || "";
+      taskStatus.textContent = progressData.completed[key]
+        ? "Это задание уже отмечено как выполненное. ✅"
+        : "";
+    }
+
+    // ===== КНОПКИ ОТВЕТА =====
+    completeBtn.addEventListener("click", () => {
+      if (!currentNumber) {
+        taskStatus.textContent = "Сначала выберите номер задания.";
+        return;
+      }
+      const key = String(currentNumber);
+      progressData.answers[key] = answerInput.value || "";
+      progressData.completed[key] = true;
+      saveProgress();
+      updateProgressBars();
+      taskStatus.textContent = "Ответ сохранён, задание отмечено как выполненное. ✅";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (!currentNumber) {
+        taskStatus.textContent = "Сначала выберите номер задания.";
+        return;
+      }
+      const key = String(currentNumber);
+      delete progressData.completed[key];
+      saveProgress();
+      updateProgressBars();
+      taskStatus.textContent = "Отметка о выполнении снята. Можно доработать ответ.";
+    });
+
+    // ===== ПЕРЕКЛЮЧЕНИЕ УРОВНЕЙ =====
+    const categoryBarEl = document.getElementById("categoryBar");
+    categoryBarEl.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("btn")) return;
+      const catKey = e.target.dataset.category;
+      if (!catKey) return;
+
+      [...categoryBarEl.querySelectorAll(".btn")].forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+
+      const { range } = categoryMap[catKey];
+      renderNumbers(range);
+
+      stemPanel.style.display = "none";
+      currentNumber = null;
+      answerInput.value = "";
+      taskStatus.textContent = "";
+    });
+
+    // ===== ИНИЦИАЛИЗАЦИЯ =====
+    (function init() {
+      renderProgressBars();
+      const firstBtn = categoryBarEl.querySelector("[data-category='oz']");
+      firstBtn.classList.add("active");
+      renderNumbers(categoryMap["oz"].range);
+    })();
+  </script>
+</body>
+</html>
